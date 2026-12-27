@@ -48,7 +48,11 @@ package uses what each server offers — and each offers something different:
   fails with error 3024; do not test the limit with `SELECT SLEEP(n)`.
 - **PostgreSQL behind a transaction-pooling pgbouncer**: a session `SET`
   leaks to whoever gets the server connection next. Call `within()` inside a
-  transaction — it then uses `SET LOCAL`, which ends with the transaction.
+  transaction, or use `transaction()` — both then use `SET LOCAL`, which ends
+  with the transaction.
+- **A query already running is not cancelled from outside.** The limit is the
+  one the server got when the query started: cancelling the context later does
+  not stop it. There is no `KILL QUERY` / `pg_cancel_backend()` here.
 - **A PostgreSQL timeout aborts the transaction.** Every further statement
   fails with `25P02` until the caller rolls back; `within()` and `run()` never
   touch your transaction — only `transaction()`, which owns its own, rolls it
@@ -266,6 +270,9 @@ Integration suite against live servers (`CONTEXT_DB_TEST` = `mysql`,
 ```bash
 CONTEXT_DB_TEST=mysql vendor/bin/testo --suite=Integration
 ```
+
+With `CONTEXT_DB_TEST=pgsql`, `CONTEXT_DB_PGBOUNCER_PORT` adds the pgbouncer
+tests; they need transaction pooling with `default_pool_size = 1`.
 
 Or with Make:
 

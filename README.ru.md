@@ -50,8 +50,11 @@ composer require rasuvaeff/context-db
   падает с ошибкой 3024; не проверяйте лимит через `SELECT SLEEP(n)`.
 - **PostgreSQL за pgbouncer в режиме transaction pooling**: сессионный `SET`
   достаётся тому, кто следующим получит серверное соединение. Вызывайте
-  `within()` внутри транзакции — тогда используется `SET LOCAL`, который
-  заканчивается вместе с транзакцией.
+  `within()` внутри транзакции или `transaction()` — тогда используется
+  `SET LOCAL`, который заканчивается вместе с транзакцией.
+- **Уже идущий запрос извне не отменяется.** Действует лимит, который сервер
+  получил при старте запроса: отмена контекста позже его не остановит.
+  `KILL QUERY` и `pg_cancel_backend()` пакет не вызывает.
 - **Таймаут в PostgreSQL обрывает транзакцию.** Каждый следующий запрос падает
   с `25P02`, пока вызывающий не сделает rollback; `within()` и `run()` вашу
   транзакцию не трогают — откатывает только `transaction()`, и только свою.
@@ -270,6 +273,9 @@ docker run --rm -v "$PWD":/app -w /app composer:2 composer release-check
 ```bash
 CONTEXT_DB_TEST=mysql vendor/bin/testo --suite=Integration
 ```
+
+При `CONTEXT_DB_TEST=pgsql` переменная `CONTEXT_DB_PGBOUNCER_PORT` добавляет
+тесты с pgbouncer; им нужен transaction pooling и `default_pool_size = 1`.
 
 Или через Make:
 
