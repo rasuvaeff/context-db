@@ -21,7 +21,7 @@ PostgreSQL через PDO. Запрос останавливается на се
 ## Требования
 
 - PHP 8.3+, `ext-pdo`
-- `rasuvaeff/context` ^0.3
+- `rasuvaeff/context` ^1.0
 - `ext-pdo_mysql` для MySQL/MariaDB, `ext-pdo_pgsql` для PostgreSQL
 
 ## Установка
