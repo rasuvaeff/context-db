@@ -11,7 +11,7 @@ database server enforces itself. Namespace `Rasuvaeff\Context\Db`.
 
 ## Rules
 
-- PHP 8.3+, `ext-pdo`, `rasuvaeff/context` ^0.5; `ext-pdo_mysql` / `ext-pdo_pgsql` per server.
+- PHP 8.3+, `ext-pdo`, `rasuvaeff/context` ^1.0; `ext-pdo_mysql` / `ext-pdo_pgsql` per server.
 - `StatementTimeout::for(PDO $pdo, ?Dialect $dialect = null)` detects the dialect:
   driver `mysql` + server version containing "MariaDB" → `MariaDb`, other
   `mysql` → `MySql`, `pgsql` → `PostgreSql`, anything else → `Unsupported`.

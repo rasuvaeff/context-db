@@ -19,7 +19,7 @@ runs out instead of running on after the caller gave up.
 ## Requirements
 
 - PHP 8.3+, `ext-pdo`
-- `rasuvaeff/context` ^0.3
+- `rasuvaeff/context` ^1.0
 - `ext-pdo_mysql` for MySQL/MariaDB, `ext-pdo_pgsql` for PostgreSQL
 
 ## Installation
